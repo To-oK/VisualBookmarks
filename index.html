@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visual Bookmarks</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Visual Bookmarks</h1>
+    <input id="search" type="search" placeholder="Search bookmarks…" autocomplete="off" />
+  </header>
+
+  <main>
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Modal -->
+  <dialog id="thumbDialog">
+    <form method="dialog" id="thumbForm">
+      <h2>Set Thumbnail</h2>
+      <p id="dialogBookmarkTitle" class="muted"></p>
+
+      <label class="block">
+        Image URL (https://…)
+        <input id="thumbUrl" type="url" placeholder="https://example.com/image.jpg" />
+      </label>
+
+      <div class="or">— or —</div>
+
+      <label class="block">
+        Upload image (PNG/JPG/GIF/WebP)
+        <input id="thumbFile" type="file" accept="image/*" />
+      </label>
+
+      <menu>
+        <button type="button" id="btnClear">Clear</button>
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <a class="thumbLink" target="_blank" rel="noopener">
+        <img class="thumb" alt="" />
+      </a>
+      <div class="meta">
+        <a class="title" target="_blank" rel="noopener"></a>
+        <div class="urlRow">
+          <img class="fav" alt="" />
+          <span class="host"></span>
+        </div>
+      </div>
+      <button class="edit" title="Set thumbnail" aria-label="Set thumbnail">✏️</button>
+    </article>
+  </template>
+
+  <script src="index.js" type="module"></script>
+</body>
+</html>
